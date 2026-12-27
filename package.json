@@ -6,10 +6,15 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "migrate:create": "node-pg-migrate create --config-file .migrate.json",
+    "migrate:up": "node-pg-migrate up --config-file .migrate.json",
+    "migrate:down": "node-pg-migrate down --config-file .migrate.json"
   },
   "dependencies": {
+    "dotenv": "^18.0.10",
     "next": "16.5.3",
+    "node-pg-migrate": "^9.0.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
