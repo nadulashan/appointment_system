@@ -1,0 +1,11 @@
+flowchart TD
+    A[Customer is Logged in] -->B(Opens Dashboard)
+    B --> C(Selects service and confirms)
+    C --> D(Backend sends available timeslots)
+    D --> E(Customer selects preferred time)
+    E --> F{Allow reschedulling}
+    F --> |yes|G(Booking confirms)
+    F --> |no|H(Booking is waiting for approval by owner)
+    H --> I{Owner approves}
+    I --> |yes|G
+    I --> |no|E

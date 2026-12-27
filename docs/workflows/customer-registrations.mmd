@@ -1,0 +1,14 @@
+flowchart TD
+    A(Start) -->B[Visits bookings section]
+    B --> C[Enters mobile, Name]
+    C --> D[Confirms Details]
+    D --> E{Are details valid}
+    E --> |yes|F[Sends OTP]
+    E --> |no|G[Returns error message]
+    G --> C
+    F --> H[Enters OTP and submits]
+    H --> I{Is OTP valid}
+    I --> |no|L[Returns error message]
+    L --> D
+    I --> |yes|J[Account created successfully]
+    J --> K(End)
